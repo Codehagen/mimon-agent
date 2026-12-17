@@ -3,7 +3,20 @@
   "mcpServers": {
     "mimon": {
       "type": "streamable-http",
-      "url": "https://getmimon.com/api/mcp"
+      "url": "https://getmimon.com/api/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://getmimon.com/api/auth/oauth2/authorize",
+            "tokenUrl": "https://getmimon.com/api/auth/oauth2/token",
+            "registrationUrl": "https://getmimon.com/api/auth/oauth2/register",
+            "client": {
+              "mode": "dcr"
+            }
+          }
+        }
+      }
     }
   }
 }
