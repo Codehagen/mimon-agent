@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "mimon",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Connects the agent to Mimon's hosted MCP server: Brands follow and start their Creator launches on X, Creators see their offers, posts and money and hand in their post link.",
   "author": {
     "name": "Mimon",
@@ -30,10 +30,10 @@
     "com.openai": {
       "interface": {
         "displayName": "Mimon",
-        "shortDescription": "Follow your Creator launches on X",
+        "shortDescription": "Creator launches on X",
         "longDescription": "Mimon runs coordinated Creator launches for software on X: a Brand sets a launch, a day and a budget, and Creators from Mimon's network each write their own quote of the launch post. Brands see their launches, which Creators said yes, who posted and what the posts brought, and can set up a new launch to pay for on getmimon.com. Creators see their offers, posts and earnings and hand in the link to their post. Mimon only shows what your own account can see, never writes a Creator's post, never moves money and never posts to X.",
         "developerName": "Mimon",
-        "category": "Productivity",
+        "category": "Business & Operations",
         "capabilities": [
           "Follow launches",
           "See results",
