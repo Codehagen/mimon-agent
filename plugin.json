@@ -1,0 +1,30 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "mimon",
+  "version": "1.0.0",
+  "description": "Connects the agent to Mimon's hosted MCP server: Brands follow and start their Creator launches on X, Creators see their offers, posts and money and hand in their post link.",
+  "author": {
+    "name": "Mimon",
+    "url": "https://getmimon.com"
+  },
+  "homepage": "https://getmimon.com/agents",
+  "repository": "https://github.com/Codehagen/mimon-agent",
+  "license": "MIT",
+  "keywords": [
+    "launch",
+    "creators",
+    "x",
+    "twitter",
+    "marketing",
+    "mcp"
+  ],
+  "extensions": {
+    "com.nousresearch.hermes": {
+      "servers": {
+        "mimon": {
+          "trust": "untrusted"
+        }
+      }
+    }
+  }
+}

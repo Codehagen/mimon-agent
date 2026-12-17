@@ -1,0 +1,12 @@
+{
+  "name": "mimon",
+  "version": "1.0.0",
+  "description": "Follow your Mimon launches, offers, posts and payouts from your AI agent. Brands start launches; Creators hand in their post. Never writes a Creator's post.",
+  "contextFileName": "skills/mimon/SKILL.md",
+  "mcpServers": {
+    "mimon": {
+      "httpUrl": "https://getmimon.com/api/mcp",
+      "description": "Mimon's hosted MCP server. Signs in with OAuth in the browser on first use."
+    }
+  }
+}

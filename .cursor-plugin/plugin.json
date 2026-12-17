@@ -1,0 +1,23 @@
+{
+  "name": "mimon",
+  "version": "1.0.0",
+  "description": "Follow your Mimon launches, offers, posts and payouts from your AI agent. Brands start launches; Creators hand in their post. Never writes a Creator's post.",
+  "author": {
+    "name": "Mimon"
+  },
+  "homepage": "https://getmimon.com/agents",
+  "repository": "https://github.com/Codehagen/mimon-agent",
+  "license": "MIT",
+  "logo": "assets/logo.png",
+  "keywords": [
+    "launch",
+    "creators",
+    "x",
+    "twitter",
+    "marketing",
+    "mcp"
+  ],
+  "skills": [
+    "./skills/mimon"
+  ]
+}

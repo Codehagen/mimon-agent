@@ -1,0 +1,12 @@
+name: validate
+on: [push, pull_request]
+jobs:
+  json:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Every manifest parses and points at the same server
+        run: |
+          for f in $(git ls-files '*.json'); do jq empty "$f" || exit 1; done
+          test "$(grep -rhoE 'https://[a-z.]+/api/mcp' --include='*.json' . | sort -u)" = "https://getmimon.com/api/mcp"
+          grep -q "Never write a Creator's post" skills/mimon/SKILL.md

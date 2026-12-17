@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "mimon": {
+      "type": "http",
+      "url": "https://getmimon.com/api/mcp"
+    }
+  }
+}
