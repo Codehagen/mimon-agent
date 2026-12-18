@@ -16,8 +16,6 @@ export interface Plan {
 }
 
 export interface Estimate {
-  postsLow: number
-  postsHigh: number
   viewsLow: number
   viewsHigh: number
 }
@@ -85,11 +83,10 @@ export function parseBudget(input: string): number {
 
 const round = (n: number) => (n >= 10_000 ? Math.round(n / 1000) * 1000 : Math.round(n / 100) * 100)
 
-/** What a budget roughly buys, as on /pricing. A planning range, never a promise. */
+/** The views a budget is planned for, as on /pricing. A planning range, never a promise. How many Creators or
+ *  posts a budget brings is never stated, here or on the site. */
 export function estimate(budgetUsd: number): Estimate {
   return {
-    postsLow: Math.floor(budgetUsd / 150),
-    postsHigh: Math.floor(budgetUsd / 112.5),
     viewsLow: round((budgetUsd * 80) / 3),
     viewsHigh: round((budgetUsd * 250) / 3),
   }

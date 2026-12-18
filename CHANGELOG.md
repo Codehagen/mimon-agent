@@ -3,6 +3,7 @@
 ## Unreleased
 
 - `cli/`: `getmimon`, a terminal app that plays a simulated launch day and gives a link to plan it. Separate from the plugins.
+- `getmimon` 0.2.0: shows the estimated views only, never a number of Creators or posts. `--json` no longer has `postsLow` and `postsHigh`.
 
 ## 1.0.0 (17.12.2026)
 

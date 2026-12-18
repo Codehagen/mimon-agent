@@ -1,7 +1,7 @@
 import { type AppOptions, center, drawBox, drawShader, type Frame, Input, type Key, matchesShortcut, paint, type Rect, text, truncate, widthOf } from "tui"
 import { addDays, BUDGETS, compact, estimate, hostOf, isoDay, longDay, parseWebsite, type Plan, usd } from "../plan.ts"
 import { BRAND, CREAM, GRASS, hex, INK, LEAF } from "./colors.ts"
-import { drawGlobe, GLOBE_SECONDS, landed } from "./globe.ts"
+import { drawGlobe, GLOBE_SECONDS } from "./globe.ts"
 import { type Burst, burstsFor, drawNight, FIRST_POST, LAUNCH, minuteAt, NIGHT_SECONDS } from "./night.ts"
 import { begin, chance, inkOf, measure, mix, present, veil } from "./pixels.ts"
 
@@ -34,7 +34,7 @@ export function createShow(options: ShowOptions): Pick<AppOptions, "view" | "key
   let problem = ""
   let started = -1
   let bursts: Burst[] = []
-  let posts = 0
+  let burstsOf = 0
 
   function play() {
     scene = options.still ? "result" : "play"
@@ -133,7 +133,7 @@ export function createShow(options: ShowOptions): Pick<AppOptions, "view" | "key
     })
     const e = estimate(plan.budgetUsd)
     if (problem) text(frame, r.x + 2, r.y + 8, problem, { fg: "#ff9b8a", bg })
-    else text(frame, r.x + 2, r.y + 8, `Roughly ${e.postsLow}–${e.postsHigh} posts, ${compact(e.viewsLow)}–${compact(e.viewsHigh)} views`, { fg: QUIET, bg })
+    else text(frame, r.x + 2, r.y + 8, `Roughly ${compact(e.viewsLow)}–${compact(e.viewsHigh)} views`, { fg: QUIET, bg })
     const help = step === "website" ? "enter next · esc quit" : step === "day" ? "←→ day · ↑↓ week · enter next · esc back" : "←→ amount · enter watch the day · esc back"
     text(frame, r.x + 2, r.y + 11, help, { fg: QUIET, bg })
   }
@@ -149,7 +149,7 @@ export function createShow(options: ShowOptions): Pick<AppOptions, "view" | "key
       const i = out - 1 - row
       const y = rect.y + 3 + row * 3
       text(frame, rect.x + 2, y, "●", { fg: hex(bursts[i]!.color), bg })
-      text(frame, rect.x + 4, y, `Creator ${String(i + 1).padStart(2, "0")}`, { fg: row === 0 ? hex(CREAM) : "#b9c0b5", bg })
+      text(frame, rect.x + 4, y, "A Creator", { fg: row === 0 ? hex(CREAM) : "#b9c0b5", bg })
       text(frame, rect.x + rect.columns - 7, y, clock(bursts[i]!.at), { fg: QUIET, bg })
       const ink = { fg: row === 0 ? hex(LEAF) : ("#26351f" as const), bg }
       text(frame, rect.x + 4, y + 1, "▬".repeat(10 + Math.floor(chance(i, 40) * (rect.columns - 18))), ink)
@@ -179,7 +179,7 @@ export function createShow(options: ShowOptions): Pick<AppOptions, "view" | "key
       present(frame, picture)
       bar(frame, 0, "mimon", "simulation", true)
       const last = frame.rect.rows - 1
-      bar(frame, last - 1, "Before launch day. Every Creator gets your brief.", `${landed(t)} briefs out`)
+      bar(frame, last - 1, "Before launch day. Every Creator gets your brief.", "")
       bar(frame, last, title, "space skip · q quit")
       return
     }
@@ -190,13 +190,11 @@ export function createShow(options: ShowOptions): Pick<AppOptions, "view" | "key
     present(frame, picture)
     // The list comes with the first quote, over the sky, so the picture never moves to make room.
     if (wide && launch >= FIRST_POST) feed(frame, { x: room, y: picture.y, columns: FEED, rows: picture.rows }, launch)
-    const out = bursts.filter((b) => launch >= b.at).length
-    const count = Math.round((out / bursts.length) * posts)
     bar(frame, 0, "mimon", "simulation", true)
     const last = frame.rect.rows - 1
     const line =
       launch < LAUNCH ? "Launch day." : launch < FIRST_POST ? "Your launch post is out." : "Creators quote it in their own words, all in the same window."
-    bar(frame, last - 1, `${clock(launch)}  ${line}`, `${count} ${count === 1 ? "post" : "posts"}`)
+    bar(frame, last - 1, `${clock(launch)}  ${line}`, "")
     bar(frame, last, title, "space skip · q quit")
   }
 
@@ -222,8 +220,6 @@ export function createShow(options: ShowOptions): Pick<AppOptions, "view" | "key
       mix(INK, BRAND, ink.get(Math.floor((y + (size === 2 ? 1 : 0)) / size) * 1000 + Math.floor(x / size)) ?? 0))
     let y = r.y + 1 + rows
     text(frame, r.x, y, "views, estimated", { fg: hex(CREAM), bg })
-    const made = `${e.postsLow}–${e.postsHigh} posts from Creators`
-    text(frame, r.x + r.columns - widthOf(made), y, made, { fg: hex(CREAM), bg })
     y += 2
 
     // When the simulated posts went out, over the twelve hours.
@@ -253,10 +249,9 @@ export function createShow(options: ShowOptions): Pick<AppOptions, "view" | "key
       text(frame, 0, 0, truncate(`Make the window at least ${MIN_COLUMNS} by ${MIN_ROWS}.`, columns))
       return
     }
-    const wanted = estimate(plan.budgetUsd).postsLow
-    if (wanted !== posts) {
-      posts = wanted
-      bursts = burstsFor(posts)
+    if (plan.budgetUsd !== burstsOf) {
+      burstsOf = plan.budgetUsd
+      bursts = burstsFor(burstsOf)
     }
     if (scene === "ask") {
       begin(frame.rect)

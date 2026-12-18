@@ -21,8 +21,8 @@ async function cli(args: string[], over: Partial<Io> = {}) {
 }
 
 test("estimates match the public price tiers", () => {
-  assert.deepEqual(estimate(2000), { postsLow: 13, postsHigh: 17, viewsLow: 53_000, viewsHigh: 167_000 })
-  assert.deepEqual(estimate(5000), { postsLow: 33, postsHigh: 44, viewsLow: 133_000, viewsHigh: 417_000 })
+  assert.deepEqual(estimate(2000), { viewsLow: 53_000, viewsHigh: 167_000 })
+  assert.deepEqual(estimate(5000), { viewsLow: 133_000, viewsHigh: 417_000 })
 })
 
 test("what people type", () => {
@@ -51,7 +51,9 @@ test("the link carries the plan", () => {
 test("commands for scripts and agents", async () => {
   const e = await cli(["estimate", "5000", "--json"])
   assert.equal(e.code, 0)
-  assert.equal(JSON.parse(e.out).postsLow, 33)
+  assert.equal(JSON.parse(e.out).viewsLow, 133_000)
+  for (const args of [["estimate", "5000"], ["estimate", "5000", "--json"], ["acme.com"], ["plan", "acme.com", "--json"]])
+    assert.doesNotMatch((await cli(args)).out, /\d[ \w]* (posts|Creators)|posts(Low|High)/, args.join(" "))
   const p = await cli(["plan", "acme.com", "--date", "2099-03-03", "--budget", "2000", "--json", "--open"])
   assert.equal(JSON.parse(p.out).date, "2099-03-03")
   assert.deepEqual(p.opened, [JSON.parse(p.out).url])
@@ -98,7 +100,11 @@ test("answer three questions, watch, and open the plan", () => {
   app.press("right")
   app.press("enter")
   assert.ok(app.find("Before launch day."))
-  for (let i = 0; i < 10 * (GLOBE_SECONDS + NIGHT_SECONDS) + 5; i++) app.advance(100)
+  for (let i = 0; i < 10 * (GLOBE_SECONDS + NIGHT_SECONDS) + 5; i++) {
+    app.advance(100)
+    // Only the views estimate is stated, never how many Creators or posts.
+    assert.doesNotMatch(app.screen().join("\n"), /\d+ (posts?|briefs|Creators)|Creator \d/)
+  }
   assert.ok(app.find("Plan this launch"))
   app.press("enter")
   assert.deepEqual(done, [{ plan: { website: "https://acme.com/", date: "2099-03-04", budgetUsd: 7500 }, open: true }])

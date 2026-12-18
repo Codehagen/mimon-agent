@@ -6,7 +6,7 @@ See your launch day on X in the terminal, then plan it with [Mimon](https://getm
 $ npx getmimon acme.com
 ```
 
-Your briefs go out, your launch post goes up, and every Creator's quote is a firework of its own. Then you see what the budget roughly buys.
+Your briefs go out, your launch post goes up, and every Creator's quote is a firework of its own. Then you see the views the budget is planned for.
 
 Needs Node.js 24 or later and a window of at least 60 by 20. It looks best at 140 columns in a truecolor terminal such as Ghostty, kitty, WezTerm or iTerm2.
 
@@ -15,7 +15,7 @@ Needs Node.js 24 or later and a window of at least 60 by 20. It looks best at 14
 | Command | What it does |
 | --- | --- |
 | `getmimon [website]` | Watch a simulated launch day |
-| `getmimon estimate 5000` | Posts and views a budget roughly buys |
+| `getmimon estimate 5000` | Views a budget is planned for, roughly |
 | `getmimon plan acme.com --date 2027-03-02 --budget 5000` | A link to the launch, filled in |
 
 Add `--json` for scripts and agents, `--open` to open the link, `--still` to skip the animation. On a Mac with Reduce Motion on, it is skipped for you.

@@ -24,9 +24,10 @@ export function minuteAt(t: number) {
 
 export interface Burst { at: number; x: number; y: number; color: number; tip: number; power: number; ring: boolean }
 
-/** One burst a post, up to what reads as separate lights. Busiest right after the launch post. */
-export function burstsFor(posts: number): Burst[] {
-  const count = Math.min(posts, MOST_BURSTS)
+/** A bigger budget, a fuller sky, up to what reads as separate lights. Decoration: the count says nothing about
+ *  how many Creators post, and is never shown. Busiest right after the launch post. */
+export function burstsFor(budgetUsd: number): Burst[] {
+  const count = Math.min(Math.floor(budgetUsd / 150), MOST_BURSTS)
   return Array.from({ length: count }, (_, i) => {
     const part = count === 1 ? 0 : i / (count - 1)
     const tone = chance(i, 3)

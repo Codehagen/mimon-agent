@@ -12,7 +12,7 @@ $ npx -y getmimon estimate 5000 --json
 $ npx -y getmimon plan acme.com --date 2027-03-02 --budget 5000 --json
 ```
 
-- `estimate` gives the range of posts and views a budget roughly buys. Say it is an estimate.
+- `estimate` gives the range of views a budget is planned for. Say it is an estimate. It gives no number of Creators or posts; don't work one out.
 - `plan` gives `url`, a page with the launch filled in. Give it to the person: they sign in, write the brief and pay there. Nothing is booked before that, and you can't book or pay for them.
 - Ask for the website, the day and the budget if you don't have them. Without `--date` it picks a Tuesday at least two weeks out; without `--budget`, $5,000. Say so if you used either.
 - Exit code 2 means something typed can't be used; the message says what to change. `npx -y getmimon --help` lists everything.

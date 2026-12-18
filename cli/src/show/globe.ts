@@ -92,9 +92,6 @@ function surface(u: number, v: number): number {
 const color = (r: number, g: number, b: number) =>
   (Math.round(clamp(r) * 255) << 16) | (Math.round(clamp(g) * 255) << 8) | Math.round(clamp(b) * 255)
 
-/** How many briefs have landed at `t` seconds. */
-export const landed = (t: number) => PLACES.filter((p) => t >= p.leaves + FLIGHT).length
-
 export function drawGlobe(t: number) {
   // The way into launch day is down through the air: the globe grows past the frame as it darkens.
   const dive = easeInOut((t - (GLOBE_SECONDS - DIVE)) / (DIVE * 2)) * 2

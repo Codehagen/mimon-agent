@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url"
 import { parseArgs } from "node:util"
 import { compact, DEFAULT_BUDGET, estimate, hostOf, longDay, parseBudget, parseDay, parseWebsite, type Plan, PlanError, planUrl, suggestedDay, usd } from "./plan.ts"
 
-const VERSION = "0.1.0"
+const VERSION = "0.2.0"
 const HELP = `getmimon: see your launch day on X, then plan it with Mimon.
 
 Usage
@@ -51,7 +51,7 @@ function printPlan(io: Io, plan: Plan, json: boolean) {
     return io.out(JSON.stringify({ website: plan.website, date: plan.date, budgetUsd: plan.budgetUsd, estimate: e, url: planUrl(plan), next }, null, 2))
   }
   io.out(`${hostOf(plan.website)} · ${longDay(plan.date)} · ${usd(plan.budgetUsd)}`)
-  io.out(`Roughly ${e.postsLow}–${e.postsHigh} posts and ${compact(e.viewsLow)}–${compact(e.viewsHigh)} views. ${NOTE}`)
+  io.out(`Roughly ${compact(e.viewsLow)}–${compact(e.viewsHigh)} views. ${NOTE}`)
   io.out(`Plan it: ${planUrl(plan)}`)
 }
 
@@ -79,7 +79,7 @@ export async function run(argv: string[], io: Io): Promise<number> {
       const budgetUsd = parseBudget(typed)
       const e = estimate(budgetUsd)
       if (json) io.out(JSON.stringify({ budgetUsd, ...e, note: NOTE }, null, 2))
-      else io.out(`${usd(budgetUsd)}: roughly ${e.postsLow}–${e.postsHigh} posts and ${compact(e.viewsLow)}–${compact(e.viewsHigh)} views. ${NOTE}`)
+      else io.out(`${usd(budgetUsd)}: roughly ${compact(e.viewsLow)}–${compact(e.viewsHigh)} views. ${NOTE}`)
       return 0
     }
 
