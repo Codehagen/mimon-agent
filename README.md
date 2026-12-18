@@ -9,6 +9,24 @@ Mimon runs coordinated Creator launches for software on X. This plugin connects 
 
 It never writes a Creator's post: every post is the Creator's own words. It never moves money, accepts an offer or posts to X.
 
+## What it can do in your name
+
+Most tools only read. These change something in Mimon, for the signed-in person only, and your agent asks before each one:
+
+| Who | Tool | What it does |
+| --- | --- | --- |
+| Brand | `create_launch` | Creates a new launch, unpaid. Nothing is charged: you pay for it yourself in your Mimon workspace. |
+| Brand | `set_launch_post` | Saves which post on X is your launch post. Mimon then emails the Creators who said yes that the launch is live. |
+| Creator | `hand_in_post` | Hands in the link to the post you wrote on X, so Mimon can check it. |
+| Creator | `say_interested` | Tells Mimon you're interested in a new launch, or takes it back. |
+| Mimon staff | `create_launch_for_brand` | Creates a launch for a Brand and returns its payment link. |
+| Mimon staff | `add_creator_to_launch` | Offers a Creator a place on a launch at a price, and returns the offer link staff send them. |
+| Mimon staff | `record_past_launch` | Records a launch that already happened, with its posts and what the Creators were paid outside Mimon. Nothing is charged, paid or emailed. |
+| Mimon staff | `update_launch` | Changes a launch's title, day, budget, brief and similar details. Overwrites the old values. |
+| Mimon staff | `delete_launch` | Deletes a launch for good, only if no money has moved on it. |
+
+Staff tools are only offered to Mimon staff accounts; Brands and Creators never see them. No tool pays anyone, changes who has access, or posts to X.
+
 Requires a Mimon account ([getmimon.com](https://getmimon.com)).
 ## Install
 
@@ -78,7 +96,7 @@ There is no local code. Every tool call goes to Mimon's hosted server at `https:
 
 - No local code, no shell commands and no background processes. Every tool call goes over HTTPS to `https://getmimon.com/api/mcp`.
 - Sign-in is OAuth in the browser (in Hermes, after `hermes mcp login mimon`). Your agent stores the access and refresh token the way it stores any MCP sign-in; the plugin never reads tokens or files itself.
-- Write tools start a launch, set a launch post, hand in a post link or say interested. No tool deletes anything, moves money or posts to X.
+- Write tools are listed under [What it can do in your name](#what-it-can-do-in-your-name). Only Mimon staff can change or delete a launch. No tool moves money or posts to X.
 - Each write takes a `requestId`: the same id again returns the first result instead of doing it twice.
 - 60 tool calls a minute per person; Brands and Creators 500 a day.
 - In Hermes the server is marked `untrusted`, so Hermes asks before each tool call until you choose to allow it.
