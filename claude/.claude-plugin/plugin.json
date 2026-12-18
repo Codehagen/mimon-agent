@@ -1,6 +1,6 @@
 {
   "name": "mimon",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Follow your Mimon launches, offers, posts and payouts from your AI agent. Brands start launches; Creators hand in their post. Never writes a Creator's post.",
   "author": {
     "name": "Mimon",
@@ -25,5 +25,7 @@
       "type": "http",
       "url": "https://getmimon.com/api/mcp"
     }
-  }
+  },
+  "icon": ".claude-plugin/icon.png",
+  "privacyPolicyUrl": "https://getmimon.com/privacy"
 }

@@ -84,7 +84,8 @@ Hermes does not start OAuth by itself for a remote server in a plugin package, s
 | --- | --- |
 | `mcp.json`, `plugin.json` | Agent Plugins v1 package (Hermes, Cursor) |
 | `.cursor-plugin/` | Cursor Marketplace and Grok Bot |
-| `.claude-plugin/` | Claude Code plugin and marketplace |
+| `.claude-plugin/` | Claude Code marketplace (the plugin is in `claude/`) |
+| `claude/` | Claude plugin, as listed in the Claude directory |
 | `.grok-plugin/` | Grok Build plugin and marketplace |
 | `gemini-extension.json` | Gemini CLI extension |
 | `skills/mimon/` | What Mimon does, its hard rules and three prompts to try |

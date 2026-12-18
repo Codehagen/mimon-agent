@@ -6,13 +6,13 @@
   },
   "metadata": {
     "description": "Mimon for AI agents: Creator launches on X over MCP",
-    "version": "1.0.0"
+    "version": "1.1.0"
   },
   "plugins": [
     {
       "name": "mimon",
       "description": "Follow your Mimon launches, offers, posts and payouts from your AI agent. Brands start launches; Creators hand in their post. Never writes a Creator's post.",
-      "source": "./",
+      "source": "./claude",
       "strict": false
     }
   ]

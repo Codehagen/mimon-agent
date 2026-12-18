@@ -10,3 +10,4 @@ jobs:
           for f in $(git ls-files '*.json'); do jq empty "$f" || exit 1; done
           test "$(grep -rhoE 'https://[a-z.]+/api/mcp' --include='*.json' . | sort -u)" = "https://getmimon.com/api/mcp"
           grep -q "Never write a Creator's post" skills/mimon/SKILL.md
+          cmp skills/mimon/SKILL.md claude/skills/mimon/SKILL.md
