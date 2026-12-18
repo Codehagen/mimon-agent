@@ -1,0 +1,42 @@
+{
+  "name": "getmimon",
+  "version": "0.1.0",
+  "private": true,
+  "description": "See your launch day on X in the terminal, then plan it with Mimon.",
+  "type": "module",
+  "bin": {
+    "getmimon": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "skills",
+    "NOTICE",
+    "LICENSE-APACHE"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "node src/cli.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/*.test.ts",
+    "film": "node scripts/film.ts",
+    "prepack": "npm run build"
+  },
+  "dependencies": {
+    "tui": "0.5.3"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "^1.2.1",
+    "@types/node": "^24.19.5",
+    "typescript": "^5.9.3"
+  },
+  "license": "MIT",
+  "homepage": "https://getmimon.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Codehagen/mimon-agent.git",
+    "directory": "cli"
+  }
+}

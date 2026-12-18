@@ -90,8 +90,9 @@ Hermes does not start OAuth by itself for a remote server in a plugin package, s
 | `gemini-extension.json` | Gemini CLI extension |
 | `skills/mimon/` | What Mimon does, its hard rules and three prompts to try |
 | `assets/logo.png` | Mimon's icon, 512 px |
+| `cli/` | `getmimon`, a separate terminal app: watch a simulated launch day and get a link to plan it. No plugin installs or runs it |
 
-There is no local code. Every tool call goes to Mimon's hosted server at `https://getmimon.com/api/mcp`.
+The plugin has no local code. Every tool call goes to Mimon's hosted server at `https://getmimon.com/api/mcp`.
 
 ## What the plugin does on your machine and network
 
