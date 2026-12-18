@@ -4,7 +4,7 @@ jobs:
   json:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
       - name: Every manifest parses and points at the same server
         run: |
           for f in $(git ls-files '*.json'); do jq empty "$f" || exit 1; done
