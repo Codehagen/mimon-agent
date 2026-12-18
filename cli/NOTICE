@@ -1,0 +1,9 @@
+getmimon
+Copyright 2026 Mimon
+
+src/show/pixels.ts, globe.ts, night.ts and font.ts are based on examples from tui
+(https://github.com/vercel-labs/tui), Copyright Vercel Labs, Apache License 2.0
+(LICENSE-APACHE). They have been changed.
+
+Glyphs in src/show/font.ts are made from DejaVu Sans Bold (https://dejavu-fonts.github.io/License.html).
+The land in src/show/land.ts is Natural Earth's 1:110m coastline (public domain).

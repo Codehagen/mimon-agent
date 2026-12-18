@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- `cli/`: `getmimon`, a terminal app that plays a simulated launch day and gives a link to plan it. Separate from the plugins.
+
 ## 1.0.0 (17.12.2026)
 
 - First release: Claude Code, Cursor, Grok, Gemini CLI and Hermes packages for Mimon's hosted MCP server at `https://getmimon.com/api/mcp`.
