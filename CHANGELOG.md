@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- `cli/`: `getmimon`, a terminal app that plays a simulated launch day and gives a link to plan it. Separate from the plugins; not on npm yet.
+- `cli/`: `getmimon`, a terminal app that plays a simulated launch day and gives a link to plan it. Separate from the plugins.
 
 ## 1.0.0 (17.12.2026)
 

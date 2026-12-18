@@ -1,7 +1,6 @@
 {
   "name": "getmimon",
   "version": "0.1.0",
-  "private": true,
   "description": "See your launch day on X in the terminal, then plan it with Mimon.",
   "type": "module",
   "bin": {
