@@ -27,5 +27,8 @@
     }
   },
   "icon": ".claude-plugin/icon.png",
-  "privacyPolicyUrl": "https://getmimon.com/privacy"
+  "privacyPolicyUrl": "https://getmimon.com/privacy",
+  "supportUrl": "mailto:hello@getmimon.com",
+  "documentationUrl": "https://getmimon.com/agents",
+  "termsOfServiceUrl": "https://getmimon.com/terms"
 }
